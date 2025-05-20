@@ -3,12 +3,17 @@ package com.unisalento.authservice.components;
 import com.unisalento.authservice.config.SecurityConfig;
 import com.unisalento.authservice.dto.UserDTO;
 import com.unisalento.authservice.model.User;
+import com.unisalento.authservice.repository.IRoleRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 
 
 @Component
 public class UserUTL {
+
+    @Autowired
+    IRoleRepository roleRepository;
 
     //converte la domain per la dto
     public UserDTO toUserDto(User user){

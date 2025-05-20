@@ -37,7 +37,7 @@ public class SecurityConfig {
         http.csrf(csrf -> csrf.disable())
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/users/authenticate","/api/registration/").permitAll()  // Rotte pubbliche non protette
+                        .requestMatchers("/api/users/authenticate","/api/signup/").permitAll()  // Rotte pubbliche non protette
                         .anyRequest().authenticated()  // Tutte le altre rotte sono protette
                 )
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS));  // Sessione stateless

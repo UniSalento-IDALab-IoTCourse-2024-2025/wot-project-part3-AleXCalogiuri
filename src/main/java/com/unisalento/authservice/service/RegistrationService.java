@@ -33,7 +33,7 @@ public class RegistrationService {
         RegistrationResponseDTO registrationResultDTO = new RegistrationResponseDTO();
         Optional<User> exsitingUser = userRepository.findByEmail(userDTO.getEmail());
 
-        if (exsitingUser.isEmpty()) {
+        if (exsitingUser.isPresent()) {
             registrationResultDTO.setResult(RegistrationResponseDTO.EMAIL_ALREADY_EXISTS);
             registrationResultDTO.setMessage("Email already exists");
             return registrationResultDTO;
@@ -52,6 +52,9 @@ public class RegistrationService {
         registrationResultDTO.setResult(RegistrationResponseDTO.OK);
         registrationResultDTO.setUser(userDTO);
 
+        if (userDTO.isOperatoreSetted()){
+            //TODO manda notifica all'admin
+        }
         return registrationResultDTO;
 
     }
