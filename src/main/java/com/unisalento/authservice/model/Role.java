@@ -19,7 +19,7 @@ public class Role {
     private String id;
 
     @Field("nomeRuolo")
-    private String name;
+    private String name; // ROLE_ADMIN,ROLE_USER,ROLE_OPERATORE
 
     @Field("userIdx")
     private Collection<User> users;
