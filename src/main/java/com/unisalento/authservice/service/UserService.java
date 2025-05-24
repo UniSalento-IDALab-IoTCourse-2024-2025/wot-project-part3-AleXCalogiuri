@@ -123,6 +123,12 @@ public class UserService {
 
 
 
+    //add ente scoppia qui
+    public UserDTO findUserById(String userId) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(UserNotFoundException::new);
+        return userUtl.toUserDto(user);
+    }
 
 
 

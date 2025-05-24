@@ -3,9 +3,12 @@ package com.unisalento.authservice.components;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.unisalento.authservice.config.RabbitConfig;
+import com.unisalento.authservice.dto.OperatoreDTO;
 import com.unisalento.authservice.model.User;
 import com.unisalento.authservice.repository.IRoleRepository;
 import com.unisalento.authservice.repository.IUserRepository;
+import com.unisalento.authservice.service.EnteService;
+import com.unisalento.authservice.service.OperatoreService;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -18,10 +21,13 @@ public class MessageListener {
     @Autowired
     IUserRepository userRepository;
 
-    private final ObjectMapper jacksonObjectMapper;
+    @Autowired
+    OperatoreService operatoreService;
 
-//    @Autowired
-//    private AdminService adminService;
+    @Autowired
+    EnteService enteService;
+
+    private final ObjectMapper jacksonObjectMapper;
 
     @Autowired
     private IRoleRepository roleRepository;
@@ -37,8 +43,6 @@ public class MessageListener {
             System.out.println(message);
         }
     }
-
-
 
 
 }

@@ -50,6 +50,7 @@ public class RegistrationService {
         userDTO.setUserId(user.getUserId());
 
         registrationResultDTO.setResult(RegistrationResponseDTO.OK);
+        registrationResultDTO.setMessage("Registrazione effettuata!");
         registrationResultDTO.setUser(userDTO);
 
         if (userDTO.isOperatoreSetted()){

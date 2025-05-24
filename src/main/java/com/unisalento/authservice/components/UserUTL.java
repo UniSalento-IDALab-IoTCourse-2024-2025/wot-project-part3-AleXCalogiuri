@@ -23,6 +23,7 @@ public class UserUTL {
                 .cognome(user.getCognome())
                 .email(user.getEmail())
                 .role(user.getRole().getName())
+                .password(user.getPassword())
                 .build();
     }
 
@@ -37,6 +38,7 @@ public class UserUTL {
             throw new IllegalArgumentException("Invalid email format");
         }
         user.setPassword(SecurityConfig.passwordEncoder().encode(userDTO.getPassword()));
+
         return user;
     }
 
