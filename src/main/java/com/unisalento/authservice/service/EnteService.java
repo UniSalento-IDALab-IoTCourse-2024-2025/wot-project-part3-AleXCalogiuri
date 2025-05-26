@@ -46,7 +46,8 @@ public class EnteService {
     public List<UserDTO> createOperatoreAccount(OperatoreDTO operatoreDTO){
         Operatore operatore = operatoreUTL.toOperatore(operatoreDTO);
 
-        User user = userUTL.toUser(userService.findUserById(operatore.getUserId()));
+        //User user = userUTL.toUser(userService.findUserById(operatore.getUserId()));
+        User user = userRepository.findById(operatore.getUserId()).get();
         user.setRole(roleRepository.findByName("ROLE_OPERATORE"));
         userRepository.save(user); //TODO qui fa insert invece che update
         operatoreRepository.save(operatore);
