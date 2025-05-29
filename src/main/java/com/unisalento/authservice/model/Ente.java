@@ -1,5 +1,6 @@
 package com.unisalento.authservice.model;
 
+import com.unisalento.authservice.model.customObjects.AreaTerritoriale;
 import com.unisalento.authservice.model.customObjects.TipologiaEnte;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -21,4 +22,6 @@ public class Ente {
     @Field("tipoEnte")
     private TipologiaEnte tipologiaEnte;
 
+    @Field("area_di_gestione")
+    private AreaTerritoriale areaGestita;
 }
