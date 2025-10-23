@@ -20,6 +20,7 @@ import com.unisalento.authservice.repository.IUserRepository;
 import org.springframework.stereotype.Service;
 
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -117,5 +118,22 @@ public class EnteService {
 
     public void deleteUserAccount(String userId){
         userRepository.deleteById(userId);
+    }
+
+    public List<EnteDTO> getAllEnte() throws EnteNotFoundException {
+        List<Ente> enteList = enteRepository.findAll();
+        List<EnteDTO> enteDTOList = new ArrayList<>();
+        for(Ente e : enteList){
+            EnteDTO enteDTO = EnteDTO.builder()
+                    .nomeEnte(e.getNomeEnte())
+                    .enteId(e.getEnteId())
+                    .build();
+            enteDTOList.add(enteDTO);
+        }
+        if (enteDTOList.isEmpty()){
+            throw new EnteNotFoundException("Non ci sono enti presenti nel sistema");
+        }
+
+        return enteDTOList;
     }
 }

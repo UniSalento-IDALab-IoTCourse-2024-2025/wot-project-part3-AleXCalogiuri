@@ -7,7 +7,6 @@ import com.unisalento.authservice.dto.UserDTO;
 import com.unisalento.authservice.exceptions.EnteNotFoundException;
 import com.unisalento.authservice.exceptions.UserNotFoundException;
 import com.unisalento.authservice.service.EnteService;
-import jakarta.annotation.security.RolesAllowed;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -48,7 +47,7 @@ public class EnteRestController {
 
     }
 
-    @RequestMapping(value = "/new-ente",method = RequestMethod.POST)
+    @RequestMapping(value = "/add-ente",method = RequestMethod.POST)
     public ResponseEntity<?> addNewEnte(@RequestBody EnteDTO enteDTO){
         try {
             EnteDTO response = enteService.addEnte(enteDTO);
@@ -72,6 +71,15 @@ public class EnteRestController {
         return new ResponseEntity<>(HttpStatus.OK);
     }
 
+    @RequestMapping(value = "/find-all-ente",method = RequestMethod.GET)
+    public ResponseEntity<?> getAllEnte() throws EnteNotFoundException {
+        try{
+            List<EnteDTO> response = enteService.getAllEnte();
+            return new ResponseEntity<>(response, HttpStatus.OK);
+        }catch (EnteNotFoundException e){
+            return new ResponseEntity<>(e.getMessage(),HttpStatus.NOT_FOUND);
+        }
+    }
 
 
 }
