@@ -10,6 +10,8 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import javax.swing.text.html.parser.Entity;
+
 @RestController
 @RequestMapping("/api/users")
 public class UserRestController {
@@ -42,6 +44,11 @@ public class UserRestController {
         return ResponseEntity.ok(userService.getUserByEmail(email));
     }
 
+
+    @RequestMapping(value = "/health",method = RequestMethod.GET)
+    public ResponseEntity<?> healt(){
+        return ResponseEntity.ok("Can get this response");
+    }
 
 
 }
