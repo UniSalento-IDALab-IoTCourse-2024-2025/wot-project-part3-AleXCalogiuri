@@ -3,7 +3,7 @@ version: "3.8"
 services:
 
   auth-service:
-    image: openjdk:17-jdk-alpine
+    image: eclipse-temurin:17-jdk-alpine
     container_name: authservice
     ports:
       - 8080:8080
@@ -30,6 +30,4 @@ services:
   #  driver: "bridge"
 networks:
   iot-net:
-    external: true
-
-
+    driver: bridge
